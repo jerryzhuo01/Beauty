@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>因为爱 · 学习之美</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #FAFAFA;
+            --color-text: #1A1A1A;
+            --color-text-light: #666666;
+            --color-text-muted: #999999;
+            --color-accent: #C9A96E;
+            --color-accent-light: #E8D5B5;
+            --color-border: #E5E5E5;
+            --color-card: #FFFFFF;
+            --font-serif: 'Cormorant Garamond', 'Noto Serif SC', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+        
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(250,250,250,0.95), transparent);
+        }
+        
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--color-text);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 60px 80px;
+            position: relative;
+        }
+        
+        .hero-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+        }
+        
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(4rem, 12vw, 8rem);
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 30px;
+            letter-spacing: 0.05em;
+        }
+        
+        .hero-title span {
+            display: block;
+        }
+        
+        .hero-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--color-text-light);
+            margin-bottom: 60px;
+            font-weight: 400;
+        }
+        
+        .hero-scroll {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+        
+        .hero-scroll::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 60px;
+            background: var(--color-border);
+            margin: 20px auto 0;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+        
+        /* Section Header */
+        .section-header {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            padding: 120px 0 80px;
+            border-top: 1px solid var(--color-border);
+        }
+        
+        .section-number {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+        }
+        
+        .section-title-wrap {
+            max-width: 600px;
+        }
+        
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 400;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .section-desc {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+        
+        /* Feature Card - Magazine Style */
+        .feature-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            margin: 0 -60px;
+            background: var(--color-card);
+        }
+        
+        .feature-visual {
+            min-height: 500px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .feature-heading {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .feature-main-title {
+            font-family: 'Noto Serif SC', 'Songti SC', serif;
+            font-size: 2rem;
+            color: var(--color-text);
+            margin-bottom: 10px;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            line-height: 1.4;
+        }
+        
+        .feature-main-subtitle {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+        
+        .feature-content {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .feature-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .meta-item {
+            border-top: 1px solid var(--color-border);
+            padding-top: 20px;
+        }
+        
+        .meta-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 10px;
+        }
+        
+        .meta-value {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--color-text);
+        }
+        
+        .feature-text {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            line-height: 2;
+            margin-bottom: 40px;
+        }
+        
+        .feature-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: gap 0.3s ease;
+        }
+        
+        .feature-link:hover {
+            gap: 25px;
+        }
+        
+        /* Timeline - Editorial Style */
+        .timeline-section {
+            padding: 120px 0;
+        }
+        
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-top: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--color-border);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--color-accent);
+            border-radius: 50%;
+        }
+        
+        .timeline-week {
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 15px;
+        }
+        
+        .timeline-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .timeline-date {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+        }
+        
+        .timeline-content {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+        
+        /* Resources - Grid Style */
+        .resources-section {
+            padding: 120px 0;
+            background: var(--color-card);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .resource-card {
+            border: 1px solid var(--color-border);
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-5px);
+        }
+        
+        .resource-category {
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+        }
+        
+        .resource-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .resource-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .resource-link {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-link:hover {
+            color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        
+        /* Schedule - Minimal */
+        .schedule-section {
+            padding: 120px 0;
+        }
+        
+        .schedule-list {
+            max-width: 800px;
+        }
+        
+        .schedule-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 60px;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .schedule-time {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--color-accent);
+        }
+        
+        .schedule-duration {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-top: 5px;
+        }
+        
+        .schedule-content h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .schedule-content p {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            line-height: 1.8;
+        }
+        
+        /* Progress - Artistic */
+        .progress-section {
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .progress-circle-wrap {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 60px;
+        }
+        
+        .progress-circle-svg {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-circle-bg {
+            fill: none;
+            stroke: var(--color-border);
+            stroke-width: 1;
+        }
+        
+        .progress-circle-fill {
+            fill: none;
+            stroke: var(--color-accent);
+            stroke-width: 1;
+            transition: stroke-dashoffset 1s ease;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .progress-number {
+            font-family: var(--font-serif);
+            font-size: 5rem;
+            font-weight: 400;
+            line-height: 1;
+        }
+        
+        .progress-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-top: 10px;
+        }
+        
+        /* Checklist - Clean */
+        .checklist-section {
+            padding: 120px 0;
+            background: var(--color-card);
+        }
+        
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 30px;
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checklist-item:hover {
+            border-color: var(--color-accent);
+        }
+        
+        .checklist-item.completed {
+            background: var(--color-bg);
+            border-color: var(--color-border);
+        }
+        
+        .checklist-item.completed .checklist-title {
+            text-decoration: line-through;
+            color: var(--color-text-muted);
+        }
+        
+        .checklist-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .checklist-item.completed .checklist-checkbox {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        
+        .checklist-checkbox::after {
+            content: '✓';
+            font-size: 12px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .checklist-item.completed .checklist-checkbox::after {
+            opacity: 1;
+        }
+        
+        .checklist-content {
+            flex: 1;
+        }
+        
+        .checklist-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .checklist-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+        
+        /* Footer - Elegant */
+        .footer {
+            padding: 120px 60px;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+        }
+        
+        .footer-quote {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--color-text);
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer-author {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 60px;
+        }
+        
+        .footer-brand {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            letter-spacing: 0.3em;
+            color: var(--color-text-light);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav {
+                padding: 20px 30px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 100px 30px 60px;
+            }
+            
+            .container {
+                padding: 0 30px;
+            }
+            
+            .section-header {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .feature-card {
+                grid-template-columns: 1fr;
+                margin: 0 -30px;
+            }
+            
+            .feature-visual {
+                min-height: 400px;
+                padding: 60px 30px;
+            }
+            
+            .feature-content {
+                padding: 60px 30px;
+            }
+            
+            .timeline-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .checklist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .timeline-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-item {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo">因为爱</div>
+        <ul class="nav-links">
+            <li><a href="#learning">学习之美</a></li>
+            <li><a href="#timeline">四周安排</a></li>
+            <li><a href="#resources">学习资源</a></li>
+            <li><a href="#schedule">每日安排</a></li>
+            <li><a href="#progress">学习进度</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <p class="hero-label">因为爱 · 所以去了解 · 去体验</p>
+        <h1 class="hero-title">
+            <span>学习</span>
+            <span>之美</span>
+        </h1>
+        <p class="hero-subtitle">在知识的海洋中，发现生活的美好</p>
+        
+        <div class="hero-scroll">Scroll</div>
+    </header>
+
+    <!-- Learning Beauty Section -->
+    <section id="learning" class="container">
+        <div class="section-header">
+            <div class="section-number">01 — 学习之美</div>
+            <div class="section-title-wrap">
+                <h2 class="section-title">沉浸式体验知识的魅力</h2>
+                <p class="section-desc">在专注与坚持中感受成长的喜悦，让学习成为一种生活方式。通过系统的学习计划，深入理解中国画的精髓。</p>
+            </div>
+        </div>
+
+        <!-- Feature Card -->
+        <div class="feature-card">
+            <div class="feature-content">
+                <div class="feature-heading">
+                    <h3 class="feature-main-title">国画梅花沉浸式学习计划</h3>
+                    <p class="feature-main-subtitle">Plum Blossom Learning</p>
+                </div>
+                
+                <div class="feature-meta">
+                    <div class="meta-item">
+                        <p class="meta-label">Duration</p>
+                        <p class="meta-value">2月26日 — 3月26日</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Daily Time</p>
+                        <p class="meta-value">30 Minutes</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Output</p>
+                        <p class="meta-value">《我理解的梅花气骨》</p>
+                    </div>
+                    <div class="meta-item">
+                        <p class="meta-label">Path</p>
+                        <p class="meta-value">理论 → 实践 → 鉴赏</p>
+                    </div>
+                </div>
+                
+                <p class="feature-text">通过欣赏王冕、金农、吴昌硕、关山月、董寿平等大师作品，理解「以书入画」的核心理念，建立梅花审美标准。在启功书法中领悟线条之美，在徐湛国画中掌握技法之要，在大师作品中感受气韵之真。</p>
+                
+                <a href="#timeline" class="feature-link">
+                    查看学习计划
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="feature-visual">
+                <img src="IMG_8215.jpeg" alt="腊梅花" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section container">
+        <div class="section-header">
+            <div class="section-number">02 — 四周安排</div>
+            <div class="section-title-wrap">
+                <h2 class="section-title">循序渐进的学习之旅</h2>
+                <p class="section-desc">从线条基础到综合输出，每一步都有明确的目标和收获。</p>
+            </div>
+        </div>
+
+        <div class="timeline-grid">
+            <div class="timeline-item">
+                <p class="timeline-week">Week 01</p>
+                <h3 class="timeline-title">线条基础</h3>
+                <p class="timeline-date">2月26日 — 3月2日</p>
+                <p class="timeline-content">启功第1-2讲，徐湛基础，王冕与金农作品欣赏。理解书法与国画线条的关联。</p>
+            </div>
+
+            <div class="timeline-item">
+                <p class="timeline-week">Week 02</p>
+                <h3 class="timeline-title">笔墨结合</h3>
+                <p class="timeline-date">3月3日 — 3月9日</p>
+                <p class="timeline-content">启功第3-4讲（重点），徐湛梅花画法，吴昌硕、关山月、董寿平作品。</p>
+            </div>
+
+            <div class="timeline-item">
+                <p class="timeline-week">Week 03</p>
+                <h3 class="timeline-title">深入领悟</h3>
+                <p class="timeline-date">3月10日 — 3月16日</p>
+                <p class="timeline-content">精看重点内容，领悟中锋用笔是画好梅干的关键。对比五大名家风格。</p>
+            </div>
+
+            <div class="timeline-item">
+                <p class="timeline-week">Week 04</p>
+                <h3 class="timeline-title">综合输出</h3>
+                <p class="timeline-date">3月17日 — 3月26日</p>
+                <p class="timeline-content">整理笔记，完成《我理解的梅花气骨》定稿，预习《芥子园画传》。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">03 — 学习资源</div>
+                <div class="section-title-wrap">
+                    <h2 class="section-title">精选优质学习材料</h2>
+                    <p class="section-desc">理论、实践、鉴赏三位一体，构建完整的学习体系。</p>
+                </div>
+            </div>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <p class="resource-category">Video Course</p>
+                    <h3 class="resource-title">启功：中华书法</h3>
+                    <p class="resource-desc">系统讲解书法精髓，第3讲「怎样写好字」是理解中锋用笔的关键。</p>
+                    <a href="https://www.bilibili.com/video/BV1FV411i7fV/" class="resource-link" target="_blank">Watch on Bilibili</a>
+                </div>
+
+                <div class="resource-card">
+                    <p class="resource-category">Video Course</p>
+                    <h3 class="resource-title">徐湛：跟徐湛老师学国画</h3>
+                    <p class="resource-desc">详细演示梅花画法，第62集专讲梅花，从枝干到花朵完整技法。</p>
+                    <a href="https://www.bilibili.com/video/BV1pB4y1P7rC/" class="resource-link" target="_blank">Watch on Bilibili</a>
+                </div>
+
+                <div class="resource-card">
+                    <p class="resource-category">Gallery</p>
+                    <h3 class="resource-title">中华珍宝馆</h3>
+                    <p class="resource-desc">海量高清书画，放大功能极佳，每日读画的主阵地。</p>
+                    <a href="https://g2.ltfc.net/" class="resource-link" target="_blank">Visit Website</a>
+                </div>
+
+                <div class="resource-card">
+                    <p class="resource-category">Museum</p>
+                    <h3 class="resource-title">故宫博物院</h3>
+                    <p class="resource-desc">王冕《墨梅图》、金农《梅花图》等珍品高清图与学术解读。</p>
+                    <a href="https://www.dpm.org.cn/" class="resource-link" target="_blank">Visit Website</a>
+                </div>
+
+                <div class="resource-card">
+                    <p class="resource-category">Museum</p>
+                    <h3 class="resource-title">台北故宫典藏</h3>
+                    <p class="resource-desc">收藏王冕《南枝春早图》等元代珍品，与《墨梅图》对比欣赏。</p>
+                    <a href="https://digitalarchive.npm.gov.tw/" class="resource-link" target="_blank">Visit Website</a>
+                </div>
+
+                <div class="resource-card">
+                    <p class="resource-category">Book</p>
+                    <h3 class="resource-title">《芥子园画传》</h3>
+                    <p class="resource-desc">中国画入门第一书，梅谱详细讲解枝干、花朵、构图的程式化画法。</p>
+                    <a href="https://old.shuge.org/ebook/jiezi-yuan-hua-zhuan/" class="resource-link" target="_blank">Download PDF</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="schedule-section container">
+        <div class="section-header">
+            <div class="section-number">04 — 每日安排</div>
+            <div class="section-title-wrap">
+                <h2 class="section-title">三段式深度学习</h2>
+                <p class="section-desc">每晚20:00-20:30，理论、实践、鉴赏三位一体。</p>
+            </div>
+        </div>
+
+        <div class="schedule-list">
+            <div class="schedule-item">
+                <div>
+                    <p class="schedule-time">20:00</p>
+                    <p class="schedule-duration">10 Minutes</p>
+                </div>
+                <div class="schedule-content">
+                    <h3>理论学习 · 启功书法</h3>
+                    <p>理解线条与笔墨的关系，重点学习中锋用笔、提按转折、线条质感。这些书法原理直接决定画梅干的浑厚程度。</p>
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div>
+                    <p class="schedule-time">20:10</p>
+                    <p class="schedule-duration">10 Minutes</p>
+                </div>
+                <div class="schedule-content">
+                    <h3>实践学习 · 徐湛国画</h3>
+                    <p>掌握画梅的具体技法，包括枝干画法、点花技巧、构图原则。观察徐湛如何用中锋画出浑厚苍劲的梅干。</p>
+                </div>
+            </div>
+
+            <div class="schedule-item">
+                <div>
+                    <p class="schedule-time">20:20</p>
+                    <p class="schedule-duration">10 Minutes</p>
+                </div>
+                <div class="schedule-content">
+                    <h3>鉴赏学习 · 读大师作品</h3>
+                    <p>在中华珍宝馆或故宫官网欣赏高清作品，观察线条、构图、墨色。截图保存，简单记录，周末整理笔记。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress" class="progress-section container">
+        <div class="section-header">
+            <div class="section-number">05 — 学习进度</div>
+            <div class="section-title-wrap">
+                <h2 class="section-title">记录每一步成长</h2>
+            </div>
+        </div>
+
+        <div class="progress-circle-wrap">
+            <svg class="progress-circle-svg" width="300" height="300">
+                <circle class="progress-circle-bg" cx="150" cy="150" r="140"/>
+                <circle class="progress-circle-fill" cx="150" cy="150" r="140" 
+                        stroke-dasharray="879.64" stroke-dashoffset="879.64" id="progressCircle"/>
+            </svg>
+            <div class="progress-text">
+                <p class="progress-number" id="progressNumber">0</p>
+                <p class="progress-label" id="progressLabel">即将开始</p>
+            </div>
+        </div>
+
+        <p style="color: var(--color-text-light); font-size: 0.9rem;">学习计划将于 <strong style="color: var(--color-text);">2月26日</strong> 正式开始</p>
+    </section>
+
+    <!-- Checklist Section -->
+    <section id="checklist" class="checklist-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">06 — 验收清单</div>
+                <div class="section-title-wrap">
+                    <h2 class="section-title">完成每一项，见证成长</h2>
+                </div>
+            </div>
+
+            <div class="checklist-grid">
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h4 class="checklist-title">启功书法4讲</h4>
+                        <p class="checklist-desc">理解线条与笔墨的关系，掌握中锋用笔的核心要领</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h4 class="checklist-title">徐湛国画第62集</h4>
+                        <p class="checklist-desc">精看3遍以上，掌握梅花的完整画法</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h4 class="checklist-title">读画笔记20+篇</h4>
+                        <p class="checklist-desc">王冕、金农、吴昌硕、关山月、董寿平作品分析</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h4 class="checklist-title">五大名家作品</h4>
+                        <p class="checklist-desc">能辨识各自风格：清润、古拙、浑厚、豪放、灵动</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h4 class="checklist-title">小红书收藏30+视频</h4>
+                        <p class="checklist-desc">梅花枝干画法、点梅技巧、构图原则等实用技法</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h4 class="checklist-title">《芥子园画传》预习</h4>
+                        <p class="checklist-desc">通览梅谱，了解程式化画法，为筑基做准备</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h4 class="checklist-title">《我理解的梅花气骨》</h4>
+                        <p class="checklist-desc">完成300-500字文章，总结一个月的学习感悟</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-quote">「不要人夸好颜色，只留清气满乾坤」</p>
+        <p class="footer-author">— 王冕《墨梅》</p>
+        <p class="footer-brand">因为爱 · 所以去了解 · 去体验</p>
+    </footer>
+
+    <script>
+        // Progress calculation
+        function updateProgress() {
+            const startDate = new Date('2026-02-26');
+            const endDate = new Date('2026-03-26');
+            const today = new Date();
+            
+            let percent = 0;
+            let label = '';
+            
+            if (today < startDate) {
+                percent = 0;
+                label = '即将开始';
+            } else if (today > endDate) {
+                percent = 100;
+                label = '已完成';
+            } else {
+                const totalDays = (endDate - startDate) / (1000 * 60 * 60 * 24);
+                const passedDays = (today - startDate) / (1000 * 60 * 60 * 24);
+                percent = Math.round((passedDays / totalDays) * 100);
+                label = `第 ${Math.ceil(passedDays)} 天 / 共28天`;
+            }
+            
+            document.getElementById('progressNumber').textContent = percent;
+            document.getElementById('progressLabel').textContent = label;
+            
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 140;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+        
+        updateProgress();
+        
+        // Checklist toggle
+        function toggleCheck(item) {
+            item.classList.toggle('completed');
+        }
+    </script>
+</body>
+</html>
